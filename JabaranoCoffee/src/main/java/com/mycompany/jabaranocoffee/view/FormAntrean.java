@@ -94,8 +94,8 @@ public class FormAntrean extends javax.swing.JFrame {
                 q.getStatus(), tableNum
             });
         }
-        
-        queueList = list;
+
+        this.queueList = list;
         lblInfo.setText("Total Hari ini: " + list.size() + " antrean" );
     }
     
@@ -535,6 +535,7 @@ public class FormAntrean extends javax.swing.JFrame {
         // TODO add your handling code here:
         doPanggil();
     }                                          
+
 
     /**
      * @param args the command line arguments
