@@ -46,7 +46,7 @@ public class FormAntrean extends javax.swing.JFrame {
     
     private void customizeComponents(){
         setLocationRelativeTo(null);
-        SpnJumlah.setModel(new SpinnerNumberModel(1, 1, 20, 1));
+        SpnJumlah.setModel(new SpinnerNumberModel(1, null, 20, 1));
         lblInfo.setText("");
         updateActionButtons(false);
         
