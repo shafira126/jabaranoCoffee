@@ -44,6 +44,8 @@ public class FormAntrean extends javax.swing.JFrame {
         loadTable();
     }
     
+    
+    // set kondisi awal
     private void customizeComponents(){
         setLocationRelativeTo(null);
         SpnJumlah.setModel(new SpinnerNumberModel(1, null, null, 1));
@@ -61,6 +63,7 @@ public class FormAntrean extends javax.swing.JFrame {
         btnDaftarkan.addActionListener(e -> doDaftarkan());
     }
     
+    //menentukan nama kolom dan pengaturan tabel antrean
     private void setupTable(){
         String[] columns = {
             "No Antrean", "Nama Pelanggan", "Jumlah Orang",
@@ -78,6 +81,7 @@ public class FormAntrean extends javax.swing.JFrame {
         tblAntrean.getTableHeader().setReorderingAllowed(false);           
     }
     
+    // mengambil seluruh antrean pada hari ini dari database dan menampilkannya ke Jtable
     private void loadTable(){
         DefaultTableModel model = (DefaultTableModel) tblAntrean.getModel();
         model.setRowCount(0);
@@ -100,8 +104,12 @@ public class FormAntrean extends javax.swing.JFrame {
         lblInfo.setText("Total Hari ini: " + list.size() + " antrean" );
     }
     
+    //menyimpan dat aantrean dalam bentuk list agar data pada baris tabel
+    //dapat dihubungan kembali dengan objek QueryEntry aslinya
     private List <QueueEntry> queueList = new java.util.ArrayList<>();
     
+    //dipanggil saat staff memilih salah satu baris yang ada di tabel antrean
+    //tombol aksi diaktifkan sesuai status antreannya
     private void onRowSelected() {
     int row = tblAntrean.getSelectedRow();
 
@@ -120,6 +128,7 @@ public class FormAntrean extends javax.swing.JFrame {
     btnRiwayat.setEnabled(true);
 }
     
+    //mengatur apakah tombol panggil, selesai, batalkan, dan riwayat aktif
     private void updateActionButtons(boolean enabled){
         btnPanggil.setEnabled(enabled);
         btnSelesai.setEnabled(enabled);
@@ -127,6 +136,7 @@ public class FormAntrean extends javax.swing.JFrame {
         btnRiwayat.setEnabled(enabled);
     }
     
+    //memproses pendaftaran pelanggan baru setelah staff mengiri nama dan jumlah orang
     private void doDaftarkan(){
         String nama = txtNama.getText().trim();
         int jumlahOrang = (int) SpnJumlah.getValue();
@@ -167,6 +177,7 @@ public class FormAntrean extends javax.swing.JFrame {
         
     }
     
+    //memproses panggilan antrean dan meminta staff memilih meja yang tersedia
     private void doPanggil() {
         if (selectedQueueId < 0) return;
 
@@ -193,8 +204,9 @@ public class FormAntrean extends javax.swing.JFrame {
             showInfo(result, true);
         }
     }
-    
-        private CafeTable showPilihMejaDialog(QueueEntry queue, List<CafeTable> tersedia) {
+        
+    // menampilkan dialog pilihan meja yang tersedia dan kapasitasnya mencukupi 
+    private CafeTable showPilihMejaDialog(QueueEntry queue, List<CafeTable> tersedia) {
         JComboBox<CafeTable> combo = new JComboBox<>(tersedia.toArray(new CafeTable[0]));
 
         JPanel panel = new JPanel(new GridLayout(0, 1, 0, 6));
@@ -214,7 +226,9 @@ public class FormAntrean extends javax.swing.JFrame {
 
         return null;
     }
-        
+    
+    
+    //mengubah antrean yang dipilih menjadi selesai
     private void doSelesai() {
         if (selectedQueueId < 0) return;
 
@@ -237,6 +251,7 @@ public class FormAntrean extends javax.swing.JFrame {
         }
     }
     
+    //membatalkan antrean yang dipilih 
     private void doBatalkan() {
         if (selectedQueueId < 0) return;
 
@@ -260,6 +275,7 @@ public class FormAntrean extends javax.swing.JFrame {
         }
     }
     
+    //menampilkan riwayat perubahan status
     private void doRiwayat() {
         if (selectedQueueId < 0) return;
 
@@ -302,6 +318,8 @@ public class FormAntrean extends javax.swing.JFrame {
         this.dispose();
     }
     
+    //menampilkan pesan pada label informasi 
+    // merah : error, hijau : informasi berhasil
     private void showInfo(String message, boolean isError) {
         lblInfo.setForeground(isError ? Color.RED : new Color(27, 94, 32));
         lblInfo.setText(message);

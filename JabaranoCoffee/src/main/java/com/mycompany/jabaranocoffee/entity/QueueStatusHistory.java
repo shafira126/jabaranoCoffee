@@ -69,6 +69,7 @@ public class QueueStatusHistory {
     }
     
     @Override
+    //menampilkan informasi objek dalam bentuk string
     public String toString(){
         return "QueueStatusHistory{queueId=" + queueId +
                 "," + oldStatus + "->" + newStatus + ", changedAt=" + changedAt + "}"; 
