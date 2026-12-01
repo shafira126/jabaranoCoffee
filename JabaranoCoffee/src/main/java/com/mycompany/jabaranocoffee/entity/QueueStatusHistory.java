@@ -1,4 +1,3 @@
-
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -21,7 +20,7 @@ public class QueueStatusHistory {
     public QueueStatusHistory(){}
     
     public QueueStatusHistory(int id, int queueId, String oldStatus,
-                            String newStatus, LocalDateTime changedAt){
+                            String newstatus, LocalDateTime changeAt){
         this.id = id;
         this.queueId = queueId;
         this.oldStatus = oldStatus;

@@ -1,4 +1,3 @@
-
 package com.mycompany.jabaranocoffee.view;
 
 import com.mycompany.jabaranocoffee.entity.User;
