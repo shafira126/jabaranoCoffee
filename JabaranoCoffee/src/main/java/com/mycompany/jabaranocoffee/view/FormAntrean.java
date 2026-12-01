@@ -46,7 +46,7 @@ public class FormAntrean extends javax.swing.JFrame {
     
     private void customizeComponents(){
         setLocationRelativeTo(null);
-        SpnJumlah.setModel(new SpinnerNumberModel(1, 1, 20, 1));
+        SpnJumlah.setModel(new SpinnerNumberModel(1, null, null, 1));
         lblInfo.setText("");
         updateActionButtons(false);
         
@@ -138,6 +138,10 @@ public class FormAntrean extends javax.swing.JFrame {
         }
         if (jumlahOrang <= 0) {
             showInfo("Jumlah orang harus lebih dari 0.", true);
+            SpnJumlah.requestFocus();
+            return;
+        } else if (jumlahOrang > 20) {
+            showInfo("Jumlah orang maksimal 20.", true);
             SpnJumlah.requestFocus();
             return;
         }
